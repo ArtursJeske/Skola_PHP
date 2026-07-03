@@ -1,5 +1,5 @@
 <?php
-require_once 'db.php';
+require_once 'config.php';
 $conn = getConn();
 require_once 'messages.php';
 

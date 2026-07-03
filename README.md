@@ -17,7 +17,7 @@ Vienkārša PHP + MySQL viesu grāmatas aplikācija — apmeklētāji var atstā
 | `edit.php` | Esoša ieraksta rediģēšana pēc `id` |
 | `delete.php` | Ieraksta dzēšana pēc `id` |
 | `db.php` | Datubāzes savienojuma funkcija (`mysqli`) |
-| `db.sql` | SQL skripts tabulas `Viesu_gramata` izveidei |
+| `database.sql` | SQL skripts datubāzes un tabulu (`viesu_gramata`, `lietotaji`) izveidei, ietver arī testa lietotāju |
 | `messages.php` | Lietotāja saskarnes paziņojumu teksti |
 | `style.css` | Lapas stili |
 
@@ -31,15 +31,27 @@ Vienkārša PHP + MySQL viesu grāmatas aplikācija — apmeklētāji var atstā
 ## Uzstādīšana
 
 1. Novieto projekta mapi web servera mapē (piem., XAMPP gadījumā — `C:\xampp\htdocs\php`).
-2. Izveido datubāzi un importē shēmu:
+2. Importē shēmu (izveido datubāzi, tabulas un testa lietotāju):
    ```
-   mysql -u root -e "CREATE DATABASE IF NOT EXISTS viesu_gramata;"
-   mysql -u root viesu_gramata < db.sql
+   mysql -u root -p < database.sql
    ```
-3. Pārbaudi savienojuma parametrus failā `db.php` (pēc noklusējuma: host `localhost`, lietotājs `root`, tukša parole, datubāze `viesu_gramata`).
+3. Failā `db.php` ievieto savu **reālo** lokālā MySQL/MariaDB `root` lietotāja paroli (nomaini `TAVA_PAROLE`). Pārējie parametri pēc noklusējuma: host `localhost`, lietotājs `root`, datubāze `viesu_gramata`. Nekad neiesūti reālo paroli Git repozitorijā.
 4. Palaid Apache un MySQL (piem., ar XAMPP Control Panel).
 5. Atver pārlūkā: `http://localhost/php/index.php`
 
-## Drošība
+## DB pieslēguma dati
 
-Datubāzes pieprasījumi izmanto sagatavotos vaicājumus (`mysqli::prepare`), un izvade tiek filtrēta ar `htmlspecialchars`, lai novērstu SQL injekciju un XSS.
+| Parametrs | Vērtība |
+|---|---|
+| Host | `localhost` |
+| Lietotājs | `root` |
+| Parole | jāievada lokāli failā `db.php` (netiek glabāta repozitorijā) |
+| Datubāze | `viesu_gramata` |
+
+## Testa lietotājs
+
+Pēc `database.sql` importēšanas pieejams testa konts ar lomu `admin` (redz arī admin paneli):
+
+| Lietotājvārds | Parole |
+|---|---|
+| `admin` | `test1234` |

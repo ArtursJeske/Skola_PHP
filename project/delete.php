@@ -1,5 +1,5 @@
 <?php
-require_once 'db.php';
+require_once 'config.php';
 $conn = getConn();
 
 // Pārbauda vai ID ir derīgs
@@ -9,7 +9,7 @@ if (!isset($_POST['id']) || !ctype_digit($_POST['id'])) {
 
 $id = $_POST['id'];
 
-$stmt = $conn->prepare("DELETE FROM Viesu_gramata WHERE id = ?");
+$stmt = $conn->prepare("DELETE FROM viesu_gramata WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 $stmt->close();

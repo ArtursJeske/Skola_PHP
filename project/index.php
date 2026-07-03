@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once 'db.php';
+require_once 'config.php';
 $conn = getConn();
 require_once 'messages.php';
 
@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (strlen($zina) > 500) {
         $message = "<p class='error'>" . $messages['error_zina_length'] . "</p>";
     } else {
-        $stmt = $conn->prepare("INSERT INTO Viesu_gramata (vards, zina) VALUES (?, ?)");
+        $stmt = $conn->prepare("INSERT INTO viesu_gramata (vards, zina) VALUES (?, ?)");
         $stmt->bind_param("ss", $vards, $zina);
         $stmt->execute();
         $stmt->close();
@@ -66,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </form>
 
 <?php
-$result = $conn->query("SELECT id, vards, zina FROM Viesu_gramata");
+$result = $conn->query("SELECT id, vards, zina FROM viesu_gramata");
 echo "<h2>Ieraksti</h2>";
 echo "<table border='1'>";
 echo "<tr><th>ID</th><th>Vārds</th><th>Ziņa</th><th>Darbības</th></tr>";

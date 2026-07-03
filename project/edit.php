@@ -1,5 +1,5 @@
 <?php
-require_once 'db.php';
+require_once 'config.php';
 $conn = getConn();
 
 // Pārbauda vai ID ir derīgs
@@ -21,7 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (strlen($zina) > 500) {
         echo "<p class='error'>Ziņa nedrīkst pārsniegt 500 simbolus.</p>";
     } else {
-        $stmt = $conn->prepare("UPDATE Viesu_gramata SET vards = ?, zina = ? WHERE id = ?");
+        $stmt = $conn->prepare("UPDATE viesu_gramata SET vards = ?, zina = ? WHERE id = ?");
         $stmt->bind_param("ssi", $vards, $zina, $id);
         $stmt->execute();
         $stmt->close();
@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 
 // Atlasa esošos datus
-$stmt = $conn->prepare("SELECT vards, zina FROM Viesu_gramata WHERE id = ?");
+$stmt = $conn->prepare("SELECT vards, zina FROM viesu_gramata WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 $result = $stmt->get_result();

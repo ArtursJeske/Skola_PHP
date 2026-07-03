@@ -26,10 +26,10 @@ mariadb -u root -p
 
 ## 2. Tabulu ielādēšana
 
-Ielādē projekta `db.sql` failu, kas izveido datubāzi `viesu_gramata` un tabulas `viesu_gramata` un `lietotaji`:
+Ielādē projekta `database.sql` failu, kas izveido datubāzi `viesu_gramata`, tabulas `viesu_gramata` un `lietotaji`, kā arī testa lietotāju (`admin` / `test1234`). Datubāze vēl neeksistē, tāpēc importējot to nenorāda kā parametru:
 
 ```bash
-mariadb -u root -p viesu_gramata < db.sql
+mariadb -u root -p < database.sql
 ```
 
 Pārbaudi, ka tabulas izveidotas:
@@ -68,3 +68,4 @@ http://localhost:8000/index.php
 ## Piezīmes
 
 - Ja redzi kļūdu "Access denied for user 'root'@'localhost'", pārbaudi, vai `db.php` failā ievadītā parole sakrīt ar reālo MariaDB root paroli.
+- Linux/MariaDB tabulu nosaukumi pēc noklusējuma ir reģistrjutīgi (atšķirībā no Windows/XAMPP). `database.sql` izveido tabulu `viesu_gramata` tieši tā, kā to izmanto PHP kods — nemaini reģistru nevienā no vietām.
